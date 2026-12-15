@@ -6,8 +6,8 @@ export const PROFILE = {
   discord: "Konny0329s",
   vrcUrl: "https://vrchat.com/home/user/usr_0ce3df70-b629-4444-83ce-9425840255e1",
   intro: [
-    "カラオケと謎解きが好きな、こにーです。",
-    "新しいことも大好きなので、気軽に誘ってください！",
+    "めっちゃ多趣味です。",
+    "きっと何かしらで一緒に遊べるはず....！！",
   ],
   schedule: "平日 19:00 〜 翌2:00 ・ 土日祝",
 };

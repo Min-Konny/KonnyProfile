@@ -773,6 +773,21 @@ main {
   gap: 8%;
   align-items: center;
 }
+.chapter .about-copy {
+  color: #e4edff;
+  line-height: 2.2;
+}
+.about-copy span {
+  display: inline-block;
+  max-width: 100%;
+  text-wrap: balance;
+}
+@media (max-width: 350px) {
+  .chapter p.about-copy {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+}
 .about dl {
   margin: 0;
 }

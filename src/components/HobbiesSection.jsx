@@ -7,14 +7,13 @@ export function HobbiesSection({ active, setActive }) {
     <section id="hobbies" className="chapter">
       <Heading en="About me" ja="自己紹介" />
       <div className="about">
-        <div>
-          <h3>はじめまして、こにーです。</h3>
-          <p>
-            VRChatでは、カラオケや謎解きワールドによくいます。デュエットも大歓迎！
-            <br />
-            平日はフルリモートで、仕事が終わったらだいたいログインしています。土日祝はお休みなので、いつでも誘ってください。
-          </p>
-        </div>
+        <p className="about-copy">
+          <span>平日の夜はVRChatやPCゲーム、</span>
+          <span>休日は旅行や美術館へ。</span>
+          <br />
+          <span>美味しいシーシャとかアプリとか作ってます！</span>
+          <span>気軽に誘ってください！</span>
+        </p>
         <dl>
           <div>
             <dt>遊べる時間</dt>
