@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PROFILE } from "../data/content.js";
 
 const symbols = {
+  play: <path d="M6 4 19 12 6 20Z" />,
+  pause: <path d="M8 5v14M16 5v14" strokeWidth="2.4" />,
   star: (
     <path
       fill="currentColor"

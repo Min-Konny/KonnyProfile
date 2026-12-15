@@ -309,11 +309,11 @@ nav a:hover:after {
   transform: translate(-50%, -50%) rotate(21deg);
   filter: drop-shadow(0 0 6px #84cfff);
 }
-.orbit svg:nth-child(2) {
+.orbit svg:nth-of-type(2) {
   left: 17%;
   top: 88%;
 }
-.orbit svg:nth-child(3) {
+.orbit svg:nth-of-type(3) {
   left: 94%;
   top: 74%;
 }
@@ -1643,4 +1643,392 @@ dialog::backdrop {
   .photos span {
     display: none;
   }
+}
+
+/* The reading line is driven by the same scroll measurement as the active link. */
+.reading-progress {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: linear-gradient(90deg, #728cff, #c6edff);
+  box-shadow: 0 0 10px #5fafff80;
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+@media (max-width: 1100px) and (min-width: 941px) {
+  .tools .clock {
+    display: none;
+  }
+}
+@media (max-width: 446px) {
+  .tools .clock {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tools .motion-toggle {
+    display: none;
+  }
+}
+.meteors {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.meteors i {
+  position: absolute;
+  top: 9%;
+  left: 65%;
+  width: clamp(95px, 16vw, 310px);
+  height: 2px;
+  opacity: 0;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, white, #a8e7ff 8%, #6fa5ff75 46%, transparent);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 4px #a0dcff);
+}
+.meteors i:after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  left: 0;
+  top: -2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow:
+    0 0 5px white,
+    0 0 14px 3px #75bdff;
+}
+.meteors i:nth-child(2) {
+  left: 112%;
+  top: 21%;
+  width: 13vw;
+  --tilt: -33deg;
+}
+.meteors i:nth-child(3) {
+  left: 33%;
+  top: 10%;
+  width: 10vw;
+  --tilt: -29deg;
+}
+.meteors i:nth-child(4) {
+  left: 71%;
+  top: 29%;
+  width: 12vw;
+  --tilt: -24deg;
+}
+@keyframes meteor {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--tilt, -27deg)) translateX(0) scaleX(0.05);
+  }
+  2.5% {
+    opacity: 1;
+  }
+  7% {
+    opacity: 0.94;
+    transform: rotate(var(--tilt, -27deg)) translateX(-19vmax) scaleX(1);
+  }
+  12% {
+    opacity: 0;
+    transform: rotate(var(--tilt, -27deg)) translateX(-32vmax) scaleX(0.12);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--tilt, -27deg)) translateX(-32vmax) scaleX(0.12);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 21px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes drift {
+  from {
+    translate: -10px 27px;
+  }
+  to {
+    translate: 12px -35px;
+  }
+}
+@keyframes orbit-around {
+  to {
+    offset-distance: 100%;
+  }
+}
+@keyframes orbit-tilt {
+  from {
+    transform: rotate(-24deg);
+  }
+  to {
+    transform: rotate(-15deg);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    scale: 0.76;
+    opacity: 0.65;
+  }
+  52% {
+    scale: 1.15;
+    opacity: 1;
+  }
+}
+@keyframes sky-parallax {
+  to {
+    transform: translateY(14%);
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .meteors i:first-child {
+    left: 46%;
+    top: 9%;
+  }
+  .meteors i:nth-child(2) {
+    left: 110%;
+    top: 5%;
+  }
+  .meteors i:nth-child(3) {
+    left: 39%;
+    top: 22%;
+  }
+  .meteors i:nth-child(4) {
+    left: 109%;
+    top: 30%;
+  }
+}
+@keyframes point-down {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0 5px;
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes unveil {
+  from {
+    clip-path: inset(0 0 100% 0 round 12px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 12px);
+  }
+}
+@keyframes turn-star {
+  from {
+    rotate: -110deg;
+    scale: 0.4;
+  }
+  to {
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy > :is(.eyebrow, h1, .identity, p, .socials),
+  .picker {
+    animation: rise 0.78s cubic-bezier(0.2, 0.74, 0.21, 1) backwards;
+  }
+  .hero-copy h1 {
+    animation-delay: 0.06s;
+  }
+  .hero-copy .identity {
+    animation-delay: 0.15s;
+  }
+  .hero-copy p {
+    animation-delay: 0.22s;
+  }
+  .hero-copy .socials {
+    animation-delay: 0.29s;
+  }
+  .picker {
+    animation-delay: 0.36s;
+  }
+  .portrait img {
+    animation: appear 0.6s cubic-bezier(0.2, 0.74, 0.21, 1);
+  }
+  .cosmos,
+  .portrait {
+    transition: translate 0.8s cubic-bezier(0.23, 0.72, 0.15, 1);
+  }
+  .cosmos i {
+    animation:
+      pulse 3.1s ease-in-out infinite alternate,
+      drift 6.4s ease-in-out infinite alternate;
+  }
+  .cosmos i:nth-child(3n) {
+    width: 5px;
+    height: 5px;
+    animation-duration: 2.35s, 5s;
+    box-shadow: 0 0 13px 3px #8ecaff;
+  }
+  .cosmos i:nth-child(4n) {
+    animation-direction: alternate, alternate-reverse;
+    animation-duration: 2.9s, 7.7s;
+  }
+  .meteors i {
+    animation: meteor 10s linear infinite 0.22s;
+  }
+  .meteors i:nth-child(2) {
+    animation-delay: 2.9s;
+  }
+  .meteors i:nth-child(3) {
+    animation-delay: 5.4s;
+  }
+  .meteors i:nth-child(4) {
+    animation-delay: 7.65s;
+  }
+  .orbit {
+    animation: orbit-tilt 6.5s ease-in-out infinite alternate;
+  }
+  .orbit svg {
+    animation: glow 2.6s ease-in-out infinite;
+  }
+  .orbit svg:nth-of-type(2) {
+    animation-delay: -1s;
+  }
+  .orbit svg:nth-of-type(3) {
+    animation-delay: -1.8s;
+  }
+  @supports (offset-path: ellipse(50% 50% at 50% 50%)) {
+    .back {
+      clip-path: inset(-20% -5% 50%);
+    }
+    .orbit i {
+      position: absolute;
+      offset-path: ellipse(50% 50% at 50% 50%);
+      offset-rotate: auto;
+      offset-anchor: 100% 50%;
+      width: clamp(40px, 6vw, 94px);
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #8dddffad, white);
+      animation: orbit-around 13s linear infinite -2s;
+    }
+    .orbit i:after {
+      content: "";
+      position: absolute;
+      top: -2px;
+      right: -2px;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 10px 3px #8ee6ff;
+    }
+    .orbit i:nth-child(2) {
+      animation-delay: -8.5s;
+    }
+  }
+  .scroll svg {
+    animation: point-down 2.2s ease-in-out infinite;
+  }
+  .picker button {
+    transition: scale 0.3s;
+  }
+  .picker button:hover {
+    scale: 1.09;
+  }
+  .entered:not(.photos),
+  dialog[open] .modal-inner,
+  .detail-profile-content {
+    animation: rise 0.68s cubic-bezier(0.18, 0.72, 0.23, 1) backwards;
+  }
+  dialog[open] .modal-inner {
+    animation-duration: 0.28s;
+  }
+  .entered.heading svg,
+  .career li.entered svg {
+    animation: turn-star 1s ease-out;
+  }
+  .photos.entered button {
+    animation: unveil 0.66s cubic-bezier(0.21, 0.7, 0.25, 1) backwards;
+  }
+  .photos.entered button:nth-child(4n + 2),
+  .games article.entered:nth-child(3n + 2),
+  .career li.entered:nth-child(2),
+  .about dl.entered {
+    animation-delay: 0.08s;
+  }
+  .photos.entered button:nth-child(4n + 3),
+  .games article.entered:nth-child(3n + 3),
+  .career li.entered:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+  .photos.entered button:nth-child(4n),
+  .career li.entered:nth-child(4) {
+    animation-delay: 0.24s;
+  }
+  .games article.entered polyline {
+    stroke-dasharray: 1;
+    animation: draw 1.55s ease-in-out 0.14s backwards;
+  }
+  .games article.entered circle {
+    animation: pulse 2.7s ease-in-out infinite alternate;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .games article.entered circle:nth-child(odd) {
+    animation-delay: -2.1s;
+  }
+  .games article,
+  .projects a {
+    transition:
+      translate 0.3s,
+      border-color 0.3s;
+  }
+  .games article:hover,
+  .projects a:hover {
+    translate: 0 -5px;
+    border-color: #acdcff99;
+  }
+  #hero.offscreen *,
+  #hero.offscreen *:after,
+  .games.offscreen circle {
+    animation-play-state: paused;
+  }
+  #hero.settled .hero-copy > *,
+  #hero.settled .picker,
+  .entered.settled:not(.photos),
+  .settled.heading svg,
+  .career li.settled svg,
+  .games article.settled polyline {
+    animation: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .landscape {
+      animation: sky-parallax linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 100svh;
+    }
+  }
+}
+:root[data-paused] {
+  scroll-behavior: auto;
+}
+:root[data-paused] *,
+:root[data-paused] *:before,
+:root[data-paused] *:after {
+  animation: none !important;
+  transition: none !important;
+}
+:root[data-paused] .orbit i {
+  display: none;
 }

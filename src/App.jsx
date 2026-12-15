@@ -9,8 +9,10 @@ import { CareerSection } from "./components/CareerSection.jsx";
 import { DetailedProfile } from "./components/DetailedProfile.jsx";
 import { Contact } from "./components/Contact.jsx";
 import { CommandPalette } from "./components/CommandPalette.jsx";
+import { useMotion } from "./hooks/useMotion.js";
 
 export function App() {
+  const { paused, toggleMotion } = useMotion();
   const [search, setSearch] = useState(false);
   const [hobby, setHobby] = useState("art");
   useEffect(() => {
@@ -27,7 +29,7 @@ export function App() {
   }, []);
   return (
     <>
-      <Nav onOpenCmd={() => setSearch(true)} />
+      <Nav onOpenCmd={() => setSearch(true)} paused={paused} toggleMotion={toggleMotion} />
       <main>
         <Hero />
         <HobbiesSection active={hobby} setActive={setHobby} />

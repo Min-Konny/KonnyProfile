@@ -10,9 +10,9 @@
   };
   var __copyProps = (to, from, except, desc) => {
     if (from && typeof from === "object" || typeof from === "function") {
-      for (let key of __getOwnPropNames(from))
-        if (!__hasOwnProp.call(to, key) && key !== except)
-          __defProp(to, key, { get: () => from[key], enumerable: !(desc = __getOwnPropDesc(from, key)) || desc.enumerable });
+      for (let key2 of __getOwnPropNames(from))
+        if (!__hasOwnProp.call(to, key2) && key2 !== except)
+          __defProp(to, key2, { get: () => from[key2], enumerable: !(desc = __getOwnPropDesc(from, key2)) || desc.enumerable });
     }
     return to;
   };
@@ -33,7 +33,7 @@
   });
 
   // src/App.jsx
-  var import_react7 = __toESM(require_react(), 1);
+  var import_react8 = __toESM(require_react(), 1);
 
   // src/components/Nav.jsx
   var import_react2 = __toESM(require_react(), 1);
@@ -274,6 +274,8 @@
   // src/components/UI.jsx
   var import_react = __toESM(require_react(), 1);
   var symbols = {
+    play: /* @__PURE__ */ React.createElement("path", { d: "M6 4 19 12 6 20Z" }),
+    pause: /* @__PURE__ */ React.createElement("path", { d: "M8 5v14M16 5v14", strokeWidth: "2.4" }),
     star: /* @__PURE__ */ React.createElement(
       "path",
       {
@@ -411,13 +413,16 @@
     }, []);
     return /* @__PURE__ */ React.createElement("div", { className: "clock" }, /* @__PURE__ */ React.createElement(Icon, { name: "moon", size: 17 }), time, " JST");
   }
-  function Nav({ onOpenCmd }) {
+  function Nav({ onOpenCmd, paused, toggleMotion }) {
+    const progress = (0, import_react2.useRef)(null);
     const [menu, setMenu] = (0, import_react2.useState)(false);
     const [active, setActive] = (0, import_react2.useState)("hero");
     const [solid, setSolid] = (0, import_react2.useState)(false);
     (0, import_react2.useEffect)(() => {
       const sections = NAV.map((n) => document.getElementById(n.id));
       function update() {
+        const range = document.documentElement.scrollHeight - window.innerHeight;
+        progress.current.style.transform = "scaleX(" + Math.min(1, Math.max(0, window.scrollY / (range || 1))) + ")";
         setSolid(window.scrollY > 45);
         const current = sections.filter((s) => s.getBoundingClientRect().top <= window.innerHeight * 0.38).pop();
         setActive(
@@ -428,9 +433,11 @@
       const observer = new ResizeObserver(update);
       observer.observe(document.body);
       window.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
       return () => {
         observer.disconnect();
         window.removeEventListener("scroll", update);
+        window.removeEventListener("resize", update);
       };
     }, []);
     const links = /* @__PURE__ */ React.createElement("nav", { "aria-label": "\u30E1\u30A4\u30F3\u30E1\u30CB\u30E5\u30FC" }, NAV.map((n) => /* @__PURE__ */ React.createElement(
@@ -443,7 +450,7 @@
       },
       n.label
     )));
-    return /* @__PURE__ */ React.createElement("header", { className: solid ? "solid" : "" }, /* @__PURE__ */ React.createElement("a", { className: "logo", href: "#hero" }, /* @__PURE__ */ React.createElement(Icon, { name: "brand", size: 41 }), "Konny"), links, /* @__PURE__ */ React.createElement("div", { className: "tools" }, /* @__PURE__ */ React.createElement(Clock, null), /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement("header", { className: solid ? "solid" : "" }, /* @__PURE__ */ React.createElement("span", { ref: progress, className: "reading-progress", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("a", { className: "logo", href: "#hero" }, /* @__PURE__ */ React.createElement(Icon, { name: "brand", size: 41 }), "Konny"), links, /* @__PURE__ */ React.createElement("div", { className: "tools" }, /* @__PURE__ */ React.createElement(Clock, null), /* @__PURE__ */ React.createElement(
       "button",
       {
         "aria-label": "\u30B5\u30A4\u30C8\u5185\u691C\u7D22",
@@ -452,6 +459,15 @@
         onClick: onOpenCmd
       },
       /* @__PURE__ */ React.createElement(Icon, { name: "search", size: 21 })
+    ), /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        className: "motion-toggle",
+        onClick: toggleMotion,
+        title: paused ? "\u52D5\u304D\u3092\u518D\u958B" : "\u52D5\u304D\u3092\u6B62\u3081\u308B",
+        "aria-label": paused ? "\u52D5\u304D\u3092\u518D\u958B" : "\u52D5\u304D\u3092\u6B62\u3081\u308B"
+      },
+      /* @__PURE__ */ React.createElement(Icon, { name: paused ? "play" : "pause", size: 19 })
     ), /* @__PURE__ */ React.createElement(
       "button",
       {
@@ -475,7 +491,7 @@
   function Hero() {
     const [index, setIndex] = (0, import_react3.useState)(0);
     const [name, file, description] = avatars[index];
-    return /* @__PURE__ */ React.createElement("section", { id: "hero", "data-look": name }, /* @__PURE__ */ React.createElement("div", { className: "landscape", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("div", { className: "cosmos", "aria-hidden": "true" }, Array.from({ length: 28 }, (_, i) => /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement("section", { id: "hero", "data-look": name }, /* @__PURE__ */ React.createElement("div", { className: "landscape", "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("div", { className: "meteors", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null)), /* @__PURE__ */ React.createElement("div", { className: "cosmos", "aria-hidden": "true" }, Array.from({ length: 28 }, (_, i) => /* @__PURE__ */ React.createElement(
       "i",
       {
         key: i,
@@ -485,7 +501,7 @@
           animationDelay: -i * 0.73 + "s"
         }
       }
-    ))), /* @__PURE__ */ React.createElement("div", { className: "portrait" }, /* @__PURE__ */ React.createElement("div", { className: "orbit back" }), /* @__PURE__ */ React.createElement(
+    ))), /* @__PURE__ */ React.createElement("div", { className: "portrait" }, /* @__PURE__ */ React.createElement("div", { className: "orbit back", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement("i", null), /* @__PURE__ */ React.createElement("i", null)), /* @__PURE__ */ React.createElement(
       "img",
       {
         key: name,
@@ -494,7 +510,7 @@
         src: "/assets/" + file,
         alt: description + "\u306E\u3053\u306B\u30FC"
       }
-    ), /* @__PURE__ */ React.createElement("div", { className: "orbit front" }, /* @__PURE__ */ React.createElement(Icon, { name: "star", size: 30 }), /* @__PURE__ */ React.createElement(Icon, { name: "star", size: 15 }), /* @__PURE__ */ React.createElement(Icon, { name: "star", size: 22 }))), /* @__PURE__ */ React.createElement("div", { className: "hero-copy" }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow" }, /* @__PURE__ */ React.createElement(Icon, { name: "star", size: 17 }), "VRCHAT PROFILE"), /* @__PURE__ */ React.createElement("h1", null, PROFILE.nameEn), /* @__PURE__ */ React.createElement("div", { className: "identity" }, PROFILE.name, /* @__PURE__ */ React.createElement("span", null), " ", /* @__PURE__ */ React.createElement("a", { href: "https://x.com/" + PROFILE.twitter, target: "_blank", rel: "noopener noreferrer" }, "@", PROFILE.twitter)), /* @__PURE__ */ React.createElement("p", null, PROFILE.intro[0], /* @__PURE__ */ React.createElement("br", null), PROFILE.intro[1]), /* @__PURE__ */ React.createElement(Socials, null)), /* @__PURE__ */ React.createElement("a", { className: "scroll", href: "#hobbies" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement(Icon, { name: "arrow", size: 19 })), "SCROLL"), /* @__PURE__ */ React.createElement("div", { className: "picker", role: "group", "aria-label": "\u30A2\u30D0\u30BF\u30FC\u3092\u5207\u308A\u66FF\u3048" }, /* @__PURE__ */ React.createElement("div", { className: "avatar-label" }, /* @__PURE__ */ React.createElement("span", null, "AVATAR"), /* @__PURE__ */ React.createElement("strong", { "aria-live": "polite" }, name)), avatars.map(([label], i) => /* @__PURE__ */ React.createElement(
+    ), /* @__PURE__ */ React.createElement("div", { className: "orbit front" }, /* @__PURE__ */ React.createElement("i", { "aria-hidden": "true" }), /* @__PURE__ */ React.createElement("i", { "aria-hidden": "true" }), /* @__PURE__ */ React.createElement(Icon, { name: "star", size: 30 }), /* @__PURE__ */ React.createElement(Icon, { name: "star", size: 15 }), /* @__PURE__ */ React.createElement(Icon, { name: "star", size: 22 }))), /* @__PURE__ */ React.createElement("div", { className: "hero-copy" }, /* @__PURE__ */ React.createElement("div", { className: "eyebrow" }, /* @__PURE__ */ React.createElement(Icon, { name: "star", size: 17 }), "VRCHAT PROFILE"), /* @__PURE__ */ React.createElement("h1", null, PROFILE.nameEn), /* @__PURE__ */ React.createElement("div", { className: "identity" }, PROFILE.name, /* @__PURE__ */ React.createElement("span", null), " ", /* @__PURE__ */ React.createElement("a", { href: "https://x.com/" + PROFILE.twitter, target: "_blank", rel: "noopener noreferrer" }, "@", PROFILE.twitter)), /* @__PURE__ */ React.createElement("p", null, PROFILE.intro[0], /* @__PURE__ */ React.createElement("br", null), PROFILE.intro[1]), /* @__PURE__ */ React.createElement(Socials, null)), /* @__PURE__ */ React.createElement("a", { className: "scroll", href: "#hobbies" }, /* @__PURE__ */ React.createElement("span", null, /* @__PURE__ */ React.createElement(Icon, { name: "arrow", size: 19 })), "SCROLL"), /* @__PURE__ */ React.createElement("div", { className: "picker", role: "group", "aria-label": "\u30A2\u30D0\u30BF\u30FC\u3092\u5207\u308A\u66FF\u3048" }, /* @__PURE__ */ React.createElement("div", { className: "avatar-label" }, /* @__PURE__ */ React.createElement("span", null, "AVATAR"), /* @__PURE__ */ React.createElement("strong", { "aria-live": "polite" }, name)), avatars.map(([label], i) => /* @__PURE__ */ React.createElement(
       "button",
       {
         key: label,
@@ -4424,6 +4440,7 @@
     return /* @__PURE__ */ React.createElement("svg", { viewBox: "0 0 100 80", "aria-hidden": "true" }, /* @__PURE__ */ React.createElement(
       "polyline",
       {
+        pathLength: "1",
         points: points.map((p) => p.join(",")).join(" "),
         stroke: "currentColor",
         strokeWidth: ".5",
@@ -4615,23 +4632,128 @@
     ))), !items.length && /* @__PURE__ */ React.createElement("p", { role: "status" }, "\u898B\u3064\u304B\u308A\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u5225\u306E\u8A00\u8449\u3067\u691C\u7D22\u3057\u3066\u307F\u3066\u304F\u3060\u3055\u3044\u3002"));
   }
 
+  // src/hooks/useMotion.js
+  var import_react7 = __toESM(require_react(), 1);
+  var key = "konny.motionPaused";
+  var elements = [
+    ".heading",
+    ".about > *",
+    ".hobby-photo",
+    ".hobby-content",
+    ".photos",
+    ".games article",
+    ".product-showcase-video",
+    ".product-showcase-product",
+    ".projects a",
+    ".career > div",
+    ".career li",
+    "#contact > h2",
+    "#contact > p",
+    "#contact > .socials"
+  ].join(",");
+  function savedPreference() {
+    try {
+      return localStorage.getItem(key) === "true";
+    } catch {
+      return false;
+    }
+  }
+  function useMotion() {
+    const [paused, setPaused] = (0, import_react7.useState)(savedPreference);
+    const [reduced, setReduced] = (0, import_react7.useState)(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+    (0, import_react7.useEffect)(() => {
+      const preference = matchMedia("(prefers-reduced-motion: reduce)");
+      const update = () => setReduced(preference.matches);
+      preference.addEventListener("change", update);
+      return () => preference.removeEventListener("change", update);
+    }, []);
+    (0, import_react7.useLayoutEffect)(() => {
+      const root = document.documentElement;
+      root.toggleAttribute("data-paused", paused);
+      if (paused || reduced) {
+        document.querySelectorAll("#hero,.entered").forEach((el) => el.classList.add("settled"));
+      }
+      return () => root.removeAttribute("data-paused");
+    }, [paused, reduced]);
+    (0, import_react7.useEffect)(() => {
+      if (paused || reduced) return;
+      const hero = document.getElementById("hero");
+      const sky = hero.querySelector(".cosmos");
+      const orbit = hero.querySelector(".portrait");
+      let frame = 0;
+      function track(event) {
+        if (event.pointerType !== "mouse") return;
+        const x = event.clientX / window.innerWidth - 0.5;
+        const y = (event.clientY + window.scrollY) / hero.clientHeight - 0.5;
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          sky.style.translate = x * 55 + "px " + y * 36 + "px";
+          orbit.style.translate = -x * 18 + "px " + -y * 12 + "px";
+        });
+      }
+      function reset() {
+        cancelAnimationFrame(frame);
+        sky.style.removeProperty("translate");
+        orbit.style.removeProperty("translate");
+      }
+      hero.addEventListener("pointermove", track);
+      hero.addEventListener("pointerleave", reset);
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add("entered");
+            reveal.unobserve(entry.target);
+          }
+        },
+        { rootMargin: "0px 0px -3% 0px" }
+      );
+      const targets = document.querySelectorAll(elements);
+      targets.forEach((el) => reveal.observe(el));
+      const games = document.querySelector(".games");
+      const visibility = new IntersectionObserver((entries) => {
+        for (const entry of entries) entry.target.classList.toggle("offscreen", !entry.isIntersecting);
+      });
+      visibility.observe(hero);
+      visibility.observe(games);
+      return () => {
+        reveal.disconnect();
+        visibility.disconnect();
+        hero.classList.remove("offscreen");
+        games.classList.remove("offscreen");
+        hero.removeEventListener("pointermove", track);
+        hero.removeEventListener("pointerleave", reset);
+        reset();
+      };
+    }, [paused, reduced]);
+    function toggleMotion() {
+      try {
+        localStorage.setItem(key, String(!paused));
+      } catch {
+      }
+      setPaused(!paused);
+    }
+    return { paused, toggleMotion };
+  }
+
   // src/App.jsx
   function App() {
-    const [search, setSearch] = (0, import_react7.useState)(false);
-    const [hobby, setHobby] = (0, import_react7.useState)("art");
-    (0, import_react7.useEffect)(() => {
-      function key(e) {
+    const { paused, toggleMotion } = useMotion();
+    const [search, setSearch] = (0, import_react8.useState)(false);
+    const [hobby, setHobby] = (0, import_react8.useState)("art");
+    (0, import_react8.useEffect)(() => {
+      function key2(e) {
         if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
           e.preventDefault();
           if (!document.querySelector("dialog[open]:not(.search)")) setSearch((v) => !v);
         }
       }
-      window.addEventListener("keydown", key);
+      window.addEventListener("keydown", key2);
       if (location.hash)
         document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
-      return () => window.removeEventListener("keydown", key);
+      return () => window.removeEventListener("keydown", key2);
     }, []);
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Nav, { onOpenCmd: () => setSearch(true) }), /* @__PURE__ */ React.createElement("main", null, /* @__PURE__ */ React.createElement(Hero, null), /* @__PURE__ */ React.createElement(HobbiesSection, { active: hobby, setActive: setHobby }), /* @__PURE__ */ React.createElement(GallerySection, null), /* @__PURE__ */ React.createElement(GamesSection, null), /* @__PURE__ */ React.createElement(DevSection, null), /* @__PURE__ */ React.createElement(CareerSection, null), /* @__PURE__ */ React.createElement(DetailedProfile, null), /* @__PURE__ */ React.createElement(Contact, null)), search && /* @__PURE__ */ React.createElement(CommandPalette, { onClose: () => setSearch(false), setHobby }));
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(Nav, { onOpenCmd: () => setSearch(true), paused, toggleMotion }), /* @__PURE__ */ React.createElement("main", null, /* @__PURE__ */ React.createElement(Hero, null), /* @__PURE__ */ React.createElement(HobbiesSection, { active: hobby, setActive: setHobby }), /* @__PURE__ */ React.createElement(GallerySection, null), /* @__PURE__ */ React.createElement(GamesSection, null), /* @__PURE__ */ React.createElement(DevSection, null), /* @__PURE__ */ React.createElement(CareerSection, null), /* @__PURE__ */ React.createElement(DetailedProfile, null), /* @__PURE__ */ React.createElement(Contact, null)), search && /* @__PURE__ */ React.createElement(CommandPalette, { onClose: () => setSearch(false), setHobby }));
   }
 
   // src/bundle-entry.jsx

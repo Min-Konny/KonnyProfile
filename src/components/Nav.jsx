@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { NAV } from "../data/content.js";
 import { Icon, Modal } from "./UI.jsx";
 
@@ -20,13 +20,17 @@ function Clock() {
     </div>
   );
 }
-export function Nav({ onOpenCmd }) {
+export function Nav({ onOpenCmd, paused, toggleMotion }) {
+  const progress = useRef(null);
   const [menu, setMenu] = useState(false);
   const [active, setActive] = useState("hero");
   const [solid, setSolid] = useState(false);
   useEffect(() => {
     const sections = NAV.map((n) => document.getElementById(n.id));
     function update() {
+      const range = document.documentElement.scrollHeight - window.innerHeight;
+      progress.current.style.transform =
+        "scaleX(" + Math.min(1, Math.max(0, window.scrollY / (range || 1))) + ")";
       setSolid(window.scrollY > 45);
       const current = sections
         .filter((s) => s.getBoundingClientRect().top <= window.innerHeight * 0.38)
@@ -41,9 +45,11 @@ export function Nav({ onOpenCmd }) {
     const observer = new ResizeObserver(update);
     observer.observe(document.body);
     window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
     return () => {
       observer.disconnect();
       window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
     };
   }, []);
   const links = (
@@ -62,6 +68,7 @@ export function Nav({ onOpenCmd }) {
   );
   return (
     <header className={solid ? "solid" : ""}>
+      <span ref={progress} className="reading-progress" aria-hidden="true" />
       <a className="logo" href="#hero">
         <Icon name="brand" size={41} />
         Konny
@@ -76,6 +83,14 @@ export function Nav({ onOpenCmd }) {
           onClick={onOpenCmd}
         >
           <Icon name="search" size={21} />
+        </button>
+        <button
+          className="motion-toggle"
+          onClick={toggleMotion}
+          title={paused ? "動きを再開" : "動きを止める"}
+          aria-label={paused ? "動きを再開" : "動きを止める"}
+        >
+          <Icon name={paused ? "play" : "pause"} size={19} />
         </button>
         <button
           className="menu-button"

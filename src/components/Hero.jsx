@@ -15,6 +15,12 @@ export function Hero() {
   return (
     <section id="hero" data-look={name}>
       <div className="landscape" aria-hidden="true" />
+      <div className="meteors" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
       <div className="cosmos" aria-hidden="true">
         {Array.from({ length: 28 }, (_, i) => (
           <i
@@ -28,7 +34,10 @@ export function Hero() {
         ))}
       </div>
       <div className="portrait">
-        <div className="orbit back" />
+        <div className="orbit back" aria-hidden="true">
+          <i />
+          <i />
+        </div>
         <img
           key={name}
           fetchpriority="high"
@@ -37,6 +46,8 @@ export function Hero() {
           alt={description + "のこにー"}
         />
         <div className="orbit front">
+          <i aria-hidden="true" />
+          <i aria-hidden="true" />
           <Icon name="star" size={30} />
           <Icon name="star" size={15} />
           <Icon name="star" size={22} />

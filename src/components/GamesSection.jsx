@@ -66,6 +66,7 @@ function Stars({ points }) {
   return (
     <svg viewBox="0 0 100 80" aria-hidden="true">
       <polyline
+        pathLength="1"
         points={points.map((p) => p.join(",")).join(" ")}
         stroke="currentColor"
         strokeWidth=".5"
