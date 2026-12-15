@@ -400,6 +400,7 @@ h1 {
   font-size: 14px;
 }
 .primary {
+  white-space: nowrap;
   padding: 0 24px;
   background: #fbfdff;
   color: #0c1938;
@@ -677,8 +678,10 @@ h1 {
     --size: 44px;
     gap: 9px;
   }
-  .primary {
-    padding: 0 14px;
+  .socials > a.primary {
+    padding: 0 11px;
+    gap: 6px;
+    letter-spacing: 0;
   }
   .primary svg:last-child {
     margin-left: 0;
