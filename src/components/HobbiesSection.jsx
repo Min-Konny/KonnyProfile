@@ -1,57 +1,59 @@
-import { useState } from "react";
-import { HOBBIES } from "../data/content.js";
-import { encPhotoPath, thumbPhotoPath, webPhotoPath } from "../lib/gallery.js";
-import { CornerOrnament } from "./Ornaments.jsx";
-
-export function HobbiesSection() {
-  const [active, setActive] = useState(0);
-  const h = HOBBIES[active];
+import { HOBBIES, PROFILE } from "../data/content.js";
+import { galleryThumbSrc } from "../lib/gallery.js";
+import { Heading, Icon } from "./UI.jsx";
+export function HobbiesSection({ active, setActive }) {
+  const hobby = HOBBIES.find((item) => item.id === active) || HOBBIES[0];
   return (
-    <section id="hobbies">
-      <div className="reveal">
-        <div className="section-label">02 / Hobbies — 趣味</div>
-        <h2 className="section-title">こんなことが <em>好きです</em></h2>
-        <div className="section-subtitle">気になったらとりあえずやってみるタイプ。話のきっかけにどうぞ。</div>
-      </div>
-      <div className="hobby-wrap reveal">
-        <div className="hobby-tabs">
-          {HOBBIES.map((hb, i) => (
-            <button
-              key={hb.id}
-              className={`hobby-tab ${i === active ? "active" : ""}`}
-              onClick={() => setActive(i)}
-            >
-              <span className="num">{String(i + 1).padStart(2, "0")}</span>
-              <span>{hb.label}</span>
-            </button>
-          ))}
+    <section id="hobbies" className="chapter">
+      <Heading en="About me" ja="自己紹介" />
+      <div className="about">
+        <div>
+          <h3>はじめまして、こにーです。</h3>
+          <p>
+            VRChatでは、カラオケや謎解きワールドによくいます。デュエットも大歓迎！
+            <br />
+            平日はフルリモートで、仕事が終わったらだいたいログインしています。土日祝はお休みなので、いつでも誘ってください。
+          </p>
         </div>
-        <div className="hobby-panel" key={h.id}>
-          <CornerOrnament className="corner-deco tl"/>
-          <CornerOrnament className="corner-deco tr"/>
-          <CornerOrnament className="corner-deco bl"/>
-          <CornerOrnament className="corner-deco br"/>
-          <div className="h-id">Hobby · 0{active + 1} / 0{HOBBIES.length}</div>
-          <div className="h-grid">
-            <div className="h-text">
-              <div className="h-title">{h.title}</div>
-              <div className="h-sub">{h.sub}</div>
-              <p className="h-body">
-                {h.body.split("\n").map((l, i) => <span key={i}>{l}<br/></span>)}
-              </p>
-            </div>
-            <div className="h-photo">
-              <image-slot
-                id={`hobby-${h.id}`}
-                shape="rounded"
-                radius="14"
-                placeholder={`${h.label}の写真をドロップ`}
-                {...(h.photo ? {
-                  src: encPhotoPath(webPhotoPath(h.photo)),
-                  thumb: encPhotoPath(thumbPhotoPath(h.photo)),
-                } : {})}
-              />
-            </div>
+        <dl>
+          <div>
+            <dt>遊べる時間</dt>
+            <dd>{PROFILE.schedule}</dd>
+          </div>
+          <div>
+            <dt>言語</dt>
+            <dd>日本語 ・ English</dd>
+          </div>
+          <div>
+            <dt>プレイ環境</dt>
+            <dd>PCVR</dd>
+          </div>
+        </dl>
+      </div>
+      <div className="hobbies" id="interests">
+        <div className="hobby-photo">
+          <img
+            key={hobby.id}
+            src={galleryThumbSrc({ path: hobby.photo })}
+            alt={hobby.label + "のスナップ"}
+            loading="lazy"
+          />
+        </div>
+        <div className="hobby-content">
+          <div className="eyebrow">
+            <Icon name="star" size={16} />
+            HOBBIES
+          </div>
+          <div className="filters" role="group" aria-label="趣味を選ぶ">
+            {HOBBIES.map((h) => (
+              <button key={h.id} aria-pressed={h.id === hobby.id} onClick={() => setActive(h.id)}>
+                {h.label}
+              </button>
+            ))}
+          </div>
+          <div key={active} aria-live="polite">
+            <h3>{hobby.label}</h3>
+            <p>{hobby.body}</p>
           </div>
         </div>
       </div>

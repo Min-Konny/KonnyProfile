@@ -5,13 +5,11 @@ export const PROFILE = {
   twitter: "Konny0329s_VRC",
   discord: "Konny0329s",
   vrcUrl: "https://vrchat.com/home/user/usr_0ce3df70-b629-4444-83ce-9425840255e1",
-  status: "online — カラオケ・謎解きワールド / EN-JP",
   intro: [
-    "はじめまして、こにーです。",
-    "趣味が広くて、新しいことも大好きなので、なんでも誘ってください！",
-    "平日は19:00〜26:00くらいにオンライン（フルリモ）",
-    "土日祝は休みなので、だいたいいつでも遊べます！",
+    "カラオケと謎解きが好きな、こにーです。",
+    "新しいことも大好きなので、気軽に誘ってください！",
   ],
+  schedule: "平日 19:00 〜 翌2:00 ・ 土日祝",
 };
 
 export const STATS = [
@@ -127,7 +125,7 @@ export const HOBBIES = [
     photo: "写真/ご飯/IMG_0252.jpg",
     body: "焼肉が大好き。\n好きな焼肉屋は川崎の乃助、立川の和あたり。\nおすすめの店があったら教えてください。" },
   { id: "karaoke", label: "カラオケ", title: "Karaoke · カラオケ", sub: "// VRCでもリアルでも",
-    photo: "写真/犬/IMG_1028.jpg",
+    photo: "写真/VR/G00KkSga4AEGmyA.jfif",
     body: "カラオケが好き。VRCのカラオケワールドもよく行きます。\n練習中：革命道中、ベテルギウス" },
   { id: "outing", label: "お出かけ", title: "Outing · お出かけ", sub: "// 土日は外に出たい派",
     photo: "写真/旅/IMG_3933.jpg",
@@ -151,12 +149,12 @@ export const HOBBIES = [
 
 export const NAV = [
   { id: "hero", label: "Home" },
-  { id: "hobbies", label: "Hobbies" },
+  { id: "hobbies", label: "About" },
   { id: "gallery", label: "Gallery" },
   { id: "games", label: "Games" },
-  { id: "dev", label: "Studio" },
+  { id: "dev", label: "Works" },
   { id: "career", label: "Career" },
-  { id: "contact", label: "Friend" },
+  { id: "contact", label: "Contact" },
 ];
 
 if (import.meta.env?.DEV) {

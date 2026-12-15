@@ -1,98 +1,86 @@
-import { useState, useEffect, useRef, useMemo, useCallback } from "react";
-import { PROFILE, NAV, PROJECTS, HOBBIES, GAMES } from "../data/content.js";
+import { useEffect, useRef, useState } from "react";
+import { NAV, GAMES, HOBBIES, PROJECTS, PROFILE } from "../data/content.js";
+import { Icon, Modal } from "./UI.jsx";
 
-export function CommandPalette({ open, onClose }) {
-  const [q, setQ] = useState("");
-  const [sel, setSel] = useState(0);
-  const inputRef = useRef(null);
-  const dialogRef = useRef(null);
-  const items = useMemo(() => {
-    const base = [
-      ...NAV.map((n) => ({ kind: "nav", label: `Go to · ${n.label}`, target: `#${n.id}`, glyph: "→" })),
-      { kind: "ext", label: "Open · Twitter (@Konny0329s_VRC)", target: `https://twitter.com/${PROFILE.twitter}`, glyph: "𝕏" },
-      { kind: "copy", label: "Copy · Discord ID (Konny0329s)", target: PROFILE.discord, glyph: "✦" },
-      ...PROJECTS.map((p) => ({ kind: "ext", label: `Project · ${p.name}`, target: p.url, glyph: "◌" })),
-      ...HOBBIES.map((h) => ({ kind: "nav", label: `Hobby · ${h.title}`, target: `#hobbies`, glyph: "♥" })),
-      ...GAMES.map((g) => ({ kind: "nav", label: `Game · ${g.name} — ${g.rank}`, target: `#games`, glyph: "◆" })),
-    ];
-    const ql = q.toLowerCase();
-    return ql ? base.filter((i) => i.label.toLowerCase().includes(ql)) : base;
-  }, [q]);
-
+const pages = ["トップ", "自己紹介・趣味", "写真帳", "ゲーム", "制作物", "コーチ歴", "連絡先・Discord"];
+const choices = [
+  ...NAV.map((n, i) => ({ label: n.label + "　" + pages[i], id: n.id })),
+  ...HOBBIES.map((h) => ({
+    label: h.label,
+    keyword: h.title + " " + h.body,
+    id: "interests",
+    hobby: h.id,
+  })),
+  ...GAMES.map((g) => ({ label: g.name + "　" + g.rank, keyword: g.code, id: "game-" + g.code })),
+  ...PROJECTS.map((p) => ({ label: p.name, url: p.url })),
+  { label: "おれたちの放課後・虹色映像神社", id: "dev" },
+  { label: "詳しいプロフィール", id: "profile-details" },
+  { label: "VRChat　" + PROFILE.vrcId, url: PROFILE.vrcUrl },
+  { label: "X　@" + PROFILE.twitter, url: "https://x.com/" + PROFILE.twitter, keyword: "Twitter" },
+  { label: "Discord　" + PROFILE.discord, id: "contact" },
+];
+export function CommandPalette({ onClose, setHobby }) {
+  const [query, setQuery] = useState("");
+  const [selected, setSelected] = useState(0);
+  const input = useRef(null);
+  const list = useRef(null);
+  const items = choices.filter((x) =>
+    (x.label + " " + (x.keyword || "")).toLowerCase().includes(query.trim().toLowerCase()),
+  );
   useEffect(() => {
-    if (!open) return;
-    const trigger = document.activeElement;
-    inputRef.current?.focus({ preventScroll: true });
-    return () => { if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true }); };
-  }, [open]);
-  useEffect(() => { setSel(0); }, [q, open]);
-
-  const execute = useCallback((item) => {
-    if (!item) return;
-    if (item.kind === "nav") {
-      document.querySelector(item.target)?.scrollIntoView({ behavior: "smooth", block: "start" });
-    } else if (item.kind === "ext") {
-      window.open(item.target, "_blank");
-    } else if (item.kind === "copy") {
-      navigator.clipboard?.writeText(item.target);
-    }
-    onClose();
-  }, [onClose]);
-
+    input.current.focus();
+  }, []);
+  useEffect(() => {
+    list.current.children[selected]?.scrollIntoView({ block: "nearest", behavior: "instant" });
+  }, [selected, query]);
   function onKey(e) {
-    if (e.key === "Escape") {
+    if (e.target !== input.current || e.nativeEvent.isComposing) return;
+    if (e.key === "Enter") {
       e.preventDefault();
-      e.stopPropagation();
-      onClose();
-    } else if (e.key === "Tab") {
-      const controls = Array.from(dialogRef.current.querySelectorAll('input, button:not([disabled])'));
-      const first = controls[0];
-      const last = controls[controls.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    } else if (e.target === inputRef.current) {
-      if (e.key === "ArrowDown") { e.preventDefault(); setSel(s => Math.min(Math.max(0, items.length - 1), s + 1)); }
-      else if (e.key === "ArrowUp") { e.preventDefault(); setSel(s => Math.max(0, s - 1)); }
-      else if (e.key === "Enter") { e.preventDefault(); execute(items[sel]); }
+      list.current.children[selected]?.click();
+    }
+    if (items.length && ["ArrowDown", "ArrowUp"].includes(e.key)) {
+      e.preventDefault();
+      setSelected((s) => (s + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length);
     }
   }
-
-  // Closed palettes have no hidden controls in the keyboard or accessibility tree.
-  if (!open) return null;
-
   return (
-    <div className={`cmdk-overlay ${open ? "open" : ""}`} onClick={onClose}>
-      <div className="cmdk" ref={dialogRef} role="dialog" aria-modal="true" aria-label="サイト内検索" onKeyDown={onKey} onClick={(e) => e.stopPropagation()}>
+    <Modal className="search" label="サイト内検索" onClose={onClose} onKeyDown={onKey}>
+      <label>
+        <Icon name="search" />
         <input
-          ref={inputRef}
-          className="cmdk-input"
-          aria-label="移動先やリンクを検索"
-          placeholder="Search · jump to section, copy id, open project…"
-          value={q}
-          onChange={(e) => setQ(e.target.value)}
+          type="search"
+          ref={input}
+          aria-label="検索"
+          value={query}
+          aria-controls="search-links"
+          onChange={(e) => {
+            setSelected(0);
+            setQuery(e.target.value);
+          }}
+          placeholder="趣味、ゲーム、制作物を検索"
         />
-        <button type="button" className="cmdk-close" onClick={onClose} aria-label="検索を閉じる">閉じる ×</button>
-        <div className="cmdk-list">
-          {items.length === 0 && <div className="cmdk-item">// no results</div>}
-          {items.map((it, i) => (
-            <button
-              key={i}
-              type="button"
-              className={`cmdk-item ${i === sel ? "active" : ""}`}
-              onMouseEnter={() => setSel(i)}
-              onClick={() => execute(it)}
-            >
-              <span className="glyph">{it.glyph}</span>
-              <span>{it.label}</span>
-              <span className="meta">{it.kind}</span>
-            </button>
-          ))}
-        </div>
-        <div className="cmdk-foot">
-          <span><kbd>↑↓</kbd> navigate · <kbd>↵</kbd> open · <kbd>esc</kbd> close</span>
-          <span>{items.length} results</span>
-        </div>
+      </label>
+      <div id="search-links" ref={list}>
+        {items.map((x, i) => (
+          <a
+            key={x.label}
+            href={x.url || "#" + x.id}
+            target={x.url ? "_blank" : undefined}
+            rel="noopener noreferrer"
+            onFocus={() => setSelected(i)}
+            className={selected === i ? "selected" : ""}
+            onClick={() => {
+              if (x.hobby) setHobby(x.hobby);
+              onClose();
+            }}
+          >
+            {x.label}
+            <Icon name={x.url ? "external" : "arrow"} size={16} />
+          </a>
+        ))}
       </div>
-    </div>
+      {!items.length && <p role="status">見つかりませんでした。別の言葉で検索してみてください。</p>}
+    </Modal>
   );
 }

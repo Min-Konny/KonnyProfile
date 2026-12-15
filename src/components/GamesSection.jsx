@@ -1,55 +1,97 @@
-import { useState } from "react";
 import { GAMES } from "../data/content.js";
+import { Heading } from "./UI.jsx";
 
-function GameCard({ g }) {
-  const [hover, setHover] = useState(false);
+const patterns = [
+  [
+    [8, 29],
+    [32, 50],
+    [45, 22],
+    [64, 46],
+    [87, 10],
+    [74, 67],
+    [28, 71],
+    [8, 29],
+  ],
+  [
+    [8, 55],
+    [33, 22],
+    [53, 44],
+    [33, 66],
+    [8, 55],
+    [53, 44],
+    [81, 16],
+    [87, 58],
+    [53, 44],
+  ],
+  [
+    [9, 61],
+    [33, 25],
+    [48, 52],
+    [76, 12],
+    [88, 36],
+    [48, 52],
+    [63, 72],
+  ],
+  [
+    [5, 31],
+    [29, 11],
+    [48, 55],
+    [75, 38],
+    [91, 68],
+    [48, 55],
+    [24, 66],
+    [5, 31],
+  ],
+  [
+    [5, 60],
+    [25, 64],
+    [42, 34],
+    [67, 53],
+    [88, 10],
+    [52, 12],
+    [42, 34],
+  ],
+  [
+    [9, 58],
+    [29, 41],
+    [53, 49],
+    [65, 25],
+    [84, 19],
+    [90, 42],
+    [69, 59],
+    [53, 49],
+  ],
+];
+function Stars({ points }) {
   return (
-    <article
-      className="game-card reveal"
-      style={{ "--accent-1": g.a1, "--accent-2": g.a2, "--pct": `${g.pct}%` }}
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-    >
-      <div className="gc-header">
-        <div>
-          <div className="gc-code">— {g.code}</div>
-          <div className="gc-name">{g.name}</div>
-        </div>
-        <div className="gc-tag">{g.tag}</div>
-      </div>
-      <div className="gc-label">PEAK · MASTERY</div>
-      <div className="gc-progress"><div className="fill"></div></div>
-      <div className="gc-stats">
-        <div className="gc-stat" style={{ gridColumn: "1 / -1" }}>
-          <div className="label">PEAK</div>
-          <div className="value">{g.rank}</div>
-        </div>
-      </div>
-      <div className="gc-note" style={{ opacity: hover ? 1 : 0.7, transition: "opacity 0.3s" }}>
-        {g.note.split("\n").map((l, i) => {
-          const text = l.replace(/^\s*❋\s*/, "");
-          return (
-            <div key={i}><span className="glyph">❋</span>{text}</div>
-          );
-        })}
-      </div>
-    </article>
+    <svg viewBox="0 0 100 80" aria-hidden="true">
+      <polyline
+        points={points.map((p) => p.join(",")).join(" ")}
+        stroke="currentColor"
+        strokeWidth=".5"
+        fill="none"
+      />
+      {points.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r={i % 3 === 1 ? 2 : 1.2} fill="currentColor" />
+      ))}
+    </svg>
   );
 }
-
 export function GamesSection() {
   return (
-    <section id="games">
-      <div className="reveal">
-        <div className="section-label">04 / Games — 一緒にプレイ</div>
-        <h2 className="section-title">よく遊ぶ <em>ゲーム</em></h2>
-        <div className="section-subtitle">
-          初心者歓迎・一緒にやれる人募集中！！<br/>
-          VALORANT とか Overwatch（OW）もやってるよ。
-        </div>
-      </div>
-      <div className="game-grid">
-        {GAMES.map((g) => <GameCard key={g.code} g={g} />)}
+    <section id="games" className="chapter">
+      <Heading en="Games" ja="よく遊ぶゲーム" />
+      <p>初心者も大歓迎！ VALORANT や Overwatch も遊んでます。</p>
+      <div className="games">
+        {GAMES.map((g, i) => (
+          <article key={g.code} id={"game-" + g.code} style={{ "--tint": g.a1 }}>
+            <Stars points={patterns[i % patterns.length]} />
+            <small>{g.tag}</small>
+            <h3>{g.name}</h3>
+            <strong>{g.rank}</strong>
+            <p>{g.note}</p>
+          </article>
+        ))}
       </div>
     </section>
   );

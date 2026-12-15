@@ -10,7 +10,8 @@
     "build": "npm run sync && vite build",
     "preview": "vite preview",
     "start": "npm run build && vite preview --port 8080",
-    "local": "npm run start"
+    "local": "npm run start",
+    "check": "node scripts/check-site.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

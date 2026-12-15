@@ -1,58 +1,96 @@
 import { useState, useEffect } from "react";
 import { NAV } from "../data/content.js";
+import { Icon, Modal } from "./UI.jsx";
 
-export function Nav({ active, onOpenCmd }) {
-  const [menuOpen, setMenuOpen] = useState(false);
-
+const jst = new Intl.DateTimeFormat("ja-JP", {
+  hour: "2-digit",
+  minute: "2-digit",
+  timeZone: "Asia/Tokyo",
+});
+function Clock() {
+  const [time, setTime] = useState(() => jst.format(Date.now()));
   useEffect(() => {
-    if (!menuOpen) return;
-    function close() { setMenuOpen(false); }
-    window.addEventListener("hashchange", close);
-    return () => window.removeEventListener("hashchange", close);
-  }, [menuOpen]);
-
+    const id = setInterval(() => setTime(jst.format(Date.now())), 10000);
+    return () => clearInterval(id);
+  }, []);
   return (
-    <nav className="nav">
-      <div className="nav-brand">
-        <span className="ornament"></span>
-        <span>Konny</span>
-        <span className="mono">· 0329 ·</span>
-      </div>
-      <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
-        {NAV.map((n) => (
-          <a
-            key={n.id}
-            href={`#${n.id}`}
-            className={active === n.id ? "active" : ""}
-            onClick={() => setMenuOpen(false)}
-          >
-            {n.label}
-          </a>
-        ))}
-      </div>
-      <div className="nav-actions">
-        <button
-          type="button"
-          className="nav-menu-btn"
-          aria-expanded={menuOpen}
-          aria-label={menuOpen ? "メニューを閉じる" : "メニューを開く"}
-          onClick={() => setMenuOpen((o) => !o)}
+    <div className="clock">
+      <Icon name="moon" size={17} />
+      {time} JST
+    </div>
+  );
+}
+export function Nav({ onOpenCmd }) {
+  const [menu, setMenu] = useState(false);
+  const [active, setActive] = useState("hero");
+  const [solid, setSolid] = useState(false);
+  useEffect(() => {
+    const sections = NAV.map((n) => document.getElementById(n.id));
+    function update() {
+      setSolid(window.scrollY > 45);
+      const current = sections
+        .filter((s) => s.getBoundingClientRect().top <= window.innerHeight * 0.38)
+        .pop();
+      setActive(
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+          ? "contact"
+          : current?.id || "hero",
+      );
+    }
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(document.body);
+    window.addEventListener("scroll", update, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+    };
+  }, []);
+  const links = (
+    <nav aria-label="メインメニュー">
+      {NAV.map((n) => (
+        <a
+          key={n.id}
+          aria-current={n.id === active ? "location" : undefined}
+          href={"#" + n.id}
+          onClick={() => setMenu(false)}
         >
-          {menuOpen ? "×" : "☰"}
+          {n.label}
+        </a>
+      ))}
+    </nav>
+  );
+  return (
+    <header className={solid ? "solid" : ""}>
+      <a className="logo" href="#hero">
+        <Icon name="brand" size={41} />
+        Konny
+      </a>
+      {links}
+      <div className="tools">
+        <Clock />
+        <button
+          aria-label="サイト内検索"
+          aria-keyshortcuts="Control+k Meta+k"
+          title="検索 (Ctrl + K)"
+          onClick={onOpenCmd}
+        >
+          <Icon name="search" size={21} />
         </button>
-        <button type="button" className="nav-cmdk" onClick={onOpenCmd}>
-          <span>SEARCH</span>
-          <kbd>Ctrl K</kbd>
+        <button
+          className="menu-button"
+          aria-label="メニューを開く"
+          aria-expanded={menu}
+          onClick={() => setMenu(true)}
+        >
+          <Icon name="menu" size={24} />
         </button>
       </div>
-      {menuOpen && (
-        <button
-          type="button"
-          className="nav-backdrop"
-          aria-label="メニューを閉じる"
-          onClick={() => setMenuOpen(false)}
-        />
+      {menu && (
+        <Modal label="メニュー" className="menu" onClose={() => setMenu(false)}>
+          {links}
+        </Modal>
       )}
-    </nav>
+    </header>
   );
 }
