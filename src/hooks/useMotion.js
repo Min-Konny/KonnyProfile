@@ -26,7 +26,7 @@ function savedPreference() {
   }
 }
 
-export function useMotion() {
+export function useMotion(ready) {
   const [paused, setPaused] = useState(savedPreference);
   const [reduced, setReduced] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => {
@@ -45,7 +45,7 @@ export function useMotion() {
     return () => root.removeAttribute("data-paused");
   }, [paused, reduced]);
   useEffect(() => {
-    if (paused || reduced) return;
+    if (ready || paused || reduced) return;
     const hero = document.getElementById("hero");
     const sky = hero.querySelector(".cosmos");
     const orbit = hero.querySelector(".portrait");
@@ -80,7 +80,7 @@ export function useMotion() {
     );
     const targets = document.querySelectorAll(elements);
     targets.forEach((el) => reveal.observe(el));
-    const games = document.querySelector(".games");
+    const games = document.getElementById("games");
     const visibility = new IntersectionObserver((entries) => {
       for (const entry of entries) entry.target.classList.toggle("offscreen", !entry.isIntersecting);
     });
@@ -95,7 +95,7 @@ export function useMotion() {
       hero.removeEventListener("pointerleave", reset);
       reset();
     };
-  }, [paused, reduced]);
+  }, [ready, paused, reduced]);
   function toggleMotion() {
     try {
       localStorage.setItem(key, String(!paused));
@@ -104,5 +104,5 @@ export function useMotion() {
     }
     setPaused(!paused);
   }
-  return { paused, toggleMotion };
+  return { paused, reduced, toggleMotion };
 }

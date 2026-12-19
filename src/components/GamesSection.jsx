@@ -78,7 +78,26 @@ function Stars({ points }) {
     </svg>
   );
 }
-export function GamesSection() {
+export function GamesSection({ selected, onSelect, ready }) {
+  const active = GAMES[selected];
+  if (ready)
+    return (
+      <section id="games" className="chapter">
+        <Heading en="Games" ja="よく遊ぶゲーム" />
+        <p>初心者も大歓迎！ VALORANT や Overwatch も遊んでます。</p>
+        <div className="game-switch" role="group" aria-label="ゲームを選択">
+          {GAMES.map((g, i) => (
+            <button key={g.code} aria-pressed={selected === i} onClick={() => onSelect(i)}>
+              <span>{g.name}</span>
+              <em>{g.rank}</em>
+            </button>
+          ))}
+        </div>
+        <div className="game-note" aria-live="polite">
+          <p key={selected}>{active.note}</p>
+        </div>
+      </section>
+    );
   return (
     <section id="games" className="chapter">
       <Heading en="Games" ja="よく遊ぶゲーム" />

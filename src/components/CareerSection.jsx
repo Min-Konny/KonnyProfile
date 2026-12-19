@@ -1,3 +1,4 @@
+import { DetailedProfile } from "./DetailedProfile.jsx";
 import { COACH_TIMELINE } from "../data/content.js";
 import { Heading, Icon } from "./UI.jsx";
 
@@ -21,6 +22,7 @@ export function CareerSection() {
           ))}
         </ol>
       </div>
+      <DetailedProfile />
     </section>
   );
 }

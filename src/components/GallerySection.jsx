@@ -1,5 +1,5 @@
 import manifest from "../../gallery-manifest.json";
-import { useState, useMemo, useRef } from "react";
+import { useState, useMemo, useRef, useEffect } from "react";
 import { GALLERY_PAGE_SIZES, galleryThumbSrc, shuffleArrayInPlace } from "../lib/gallery.js";
 import { Heading, Icon, Modal } from "./UI.jsx";
 
@@ -22,6 +22,7 @@ const byId = new Map(manifest.items.map((it) => [it.id, it]));
 const featured = picks.map((id) => byId.get(id)).filter(Boolean);
 const photos = [...featured, ...manifest.items.filter((it) => !picks.includes(it.id))];
 
+export const exhibits = photos.slice(0, 11);
 function Lightbox({ items, start, onClose }) {
   const [index, setIndex] = useState(start);
   const [error, setError] = useState(false);
@@ -76,7 +77,7 @@ function Lightbox({ items, start, onClose }) {
   );
 }
 
-export function GallerySection() {
+function Library() {
   const [album, setAlbum] = useState("");
   const [page, setPage] = useState(0);
   const [size, setSize] = useState(GALLERY_PAGE_SIZES[0]);
@@ -92,10 +93,10 @@ export function GallerySection() {
   function go(n) {
     setPage(n);
     grid.current.focus({ preventScroll: true });
-    grid.current.scrollIntoView({ block: "start" });
+    grid.current.scrollIntoView({ block: "start", behavior: "instant" });
   }
   return (
-    <section id="gallery" className="chapter">
+    <div className="library">
       <Heading en="Gallery" ja="写真帳" />
       <div className="filters" role="group" aria-label="写真のカテゴリー">
         {["", ...manifest.folderOrder].map((name) => (
@@ -174,6 +175,111 @@ export function GallerySection() {
         </div>
       )}
       {index !== null && <Lightbox start={index} items={items} onClose={() => setIndex(null)} />}
+    </div>
+  );
+}
+function Exhibition({ deck }) {
+  const [library, setLibrary] = useState(false);
+  const [preview, setPreview] = useState(null);
+  const [index, setIndex] = useState(0);
+  const drag = useRef(null);
+  useEffect(() => {
+    const model = deck.current;
+    model.focus = setIndex;
+    setIndex(model.selected || 0);
+    return () => {
+      model.focus = () => {};
+    };
+  }, [deck]);
+  function rotate(n) {
+    const model = deck.current;
+    const offset = model.glide || 0;
+    model.shift = Math.round(model.shift + offset) + n - offset;
+    model.invalidate();
+  }
+  function start(e) {
+    if (e.button !== 0 || !e.isPrimary) return;
+    drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, start: deck.current.shift };
+    e.currentTarget.setPointerCapture(e.pointerId);
+  }
+  function move(e) {
+    const d = drag.current;
+    if (!d || e.pointerId !== d.id) return;
+    const dx = d.x - e.clientX;
+    if (!deck.current.dragging && Math.abs(dx) < Math.max(6, Math.abs(d.y - e.clientY))) return;
+    deck.current.dragging = true;
+    deck.current.shift = d.start + dx / Math.min(window.innerWidth * 0.53, 360);
+    deck.current.invalidate();
+  }
+  function end(e) {
+    const d = drag.current;
+    if (!d || e.pointerId !== d.id) return;
+    const model = deck.current;
+    if (!model.dragging && e.type === "pointerup" && Math.abs(d.y - e.clientY) < 12) {
+      const bounds = document.querySelector(".space").getBoundingClientRect();
+      const slide = model.hit(
+        (2 * (e.clientX - bounds.left)) / bounds.width - 1,
+        1 - (2 * (e.clientY - bounds.top)) / bounds.height,
+      );
+      if (slide != null) setPreview(slide);
+    } else if (model.dragging) rotate(0);
+    drag.current = null;
+    model.dragging = false;
+  }
+  const current = exhibits[index];
+  return (
+    <div className="gallery-stage">
+      <Heading en="Gallery" ja="写真帳" />
+      <div
+        className="gallery-window"
+        aria-hidden="true"
+        onPointerDown={start}
+        onPointerMove={move}
+        onPointerUp={end}
+        onPointerCancel={end}
+      />
+      <div className="gallery-controls">
+        <div className="photo-change">
+          <button aria-label="前の展示写真" onClick={() => rotate(-1)}>
+            <Icon name="arrow" />
+          </button>
+          <button
+            className="inspect"
+            onClick={() => setPreview(index)}
+            aria-label={"写真を拡大　" + (captions[current.id] || current.category)}
+          >
+            <small>
+              {String(index + 1).padStart(2, "0")}　/　{exhibits.length}
+            </small>
+            <span>
+              {current.category}
+              <Icon name="external" size={13} />
+            </span>
+          </button>
+          <button aria-label="次の展示写真" onClick={() => rotate(1)}>
+            <Icon name="arrow" />
+          </button>
+        </div>
+        <span className="gallery-hint">左右にドラッグ　/　タップで拡大</span>
+        <button className="outline all-photos" onClick={() => setLibrary(true)}>
+          写真一覧　{photos.length} 枚<Icon name="arrow" />
+        </button>
+      </div>
+      {preview !== null && (
+        <Lightbox items={exhibits} start={preview} onClose={() => setPreview(null)} />
+      )}
+      {library && (
+        <Modal className="collection" label="写真一覧" onClose={() => setLibrary(false)}>
+          <Library />
+        </Modal>
+      )}
+    </div>
+  );
+}
+export function GallerySection({ deck, ready }) {
+  return (
+    <section id="gallery" className="chapter">
+      {ready ? <Exhibition deck={deck} /> : <Library />}
     </section>
   );
 }

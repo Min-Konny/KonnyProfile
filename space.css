@@ -1,0 +1,1137 @@
+.hero-stage {
+  position: absolute;
+  inset: 0;
+}
+.space-start #hero {
+  height: 100svh;
+  background:
+    linear-gradient(90deg, #030a21a6, #030a2142),
+    url("/assets/nocturne.webp") center/cover;
+}
+.space-start .portrait,
+.space-start .landscape {
+  display: none;
+}
+.space-start :is(.career > div, #contact) {
+  background-image: none;
+}
+.space-ready body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #030a21a6, #030a2142),
+    url("/assets/nocturne.webp") center/cover;
+  opacity: 0;
+  animation: showSky 0.7s backwards;
+}
+@keyframes showSky {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.space {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s ease;
+}
+.space-ready {
+  scroll-padding-top: 0;
+}
+.space-ready .space {
+  opacity: 1;
+}
+.space-ready main {
+  position: relative;
+  background: none;
+}
+.space-ready #hero {
+  background: none;
+  overflow: visible;
+  height: 155svh;
+}
+.space-ready .hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+}
+.space-ready :is(.landscape, .cosmos, .portrait, .meteors),
+.space-ready #hero:after {
+  display: none;
+}
+:is(.space-ready, .space-start) .hero-copy {
+  left: 9vw;
+}
+:is(.space-ready, .space-start) .hero-copy p {
+  font-size: clamp(15px, 1.18vw, 19px);
+}
+:is(.space-ready, .space-start) .hero-copy h1 {
+  font-size: clamp(122px, min(15vw, 23svh), 250px);
+}
+.space-ready .picker,
+.space-ready .scroll {
+  bottom: 4.6%;
+}
+.space-ready header.solid {
+  background: linear-gradient(#030714cc, transparent);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.space-ready .reading-progress {
+  top: 0;
+  bottom: auto;
+  height: 1px;
+}
+.space-ready .chapter {
+  min-height: 100svh;
+}
+.space-ready #contact {
+  background: none;
+  min-height: 100svh;
+}
+@media (max-width: 1080px) {
+  :is(.space-ready, .space-start) .hero-copy {
+    left: 6vw;
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  :is(.space-ready, .space-start) .hero-copy {
+    bottom: 5%;
+    left: var(--margin);
+  }
+  .space-ready .picker {
+    top: 17%;
+    bottom: auto;
+    right: 4%;
+    gap: 12px;
+  }
+  .space-ready .picker button {
+    width: 38px;
+  }
+}
+.space-ready #hero .hero-stage {
+  opacity: calc(1 - var(--exit, 0));
+  translate: 0 calc(-42px * var(--exit, 0));
+}
+.space-ready #hero.departed .hero-stage {
+  visibility: hidden;
+  pointer-events: none;
+}
+.space-ready #hero:focus-within .hero-stage:has(:focus-visible) {
+  opacity: 1;
+}
+.space-ready #hero .hero-copy {
+  text-shadow: 0 2px 14px #02071ed9;
+}
+.space-ready .hero-copy .eyebrow {
+  color: #e4eeff;
+}
+:is(.space-ready, .space-start) .hero-copy h1 {
+  letter-spacing: -0.055em;
+}
+:is(.space-ready, .space-start) .hero-copy .identity {
+  font-size: clamp(18px, 1.7vw, 32px);
+}
+.space-ready .hero-copy .identity span {
+  width: 34px;
+}
+.space-ready .picker {
+  filter: drop-shadow(0 2px 7px #040c25);
+}
+.space-ready .picker button {
+  box-shadow: 0 0 0 1px #ddecff78;
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  :is(.space-ready, .space-start) .hero-copy h1 {
+    font-size: clamp(74px, min(26vw, 12svh), 152px);
+  }
+  :is(.space-ready, .space-start) .hero-copy p {
+    font-size: clamp(12px, 3.5vw, 16px);
+  }
+  .space-ready .hero-copy .identity a {
+    color: white;
+  }
+}
+/* Each stop uses real page flow. The negative space between sections is the flight through the scene. */
+.space-ready {
+  --edge: clamp(42px, 8.8vw, 208px);
+  --copy: min(44vw, 610px);
+  --space-ink: #05091e;
+  --space-border: 1px solid #c0dcff40;
+}
+.space-ready main > .chapter {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(var(--nav) + 22px) var(--edge) 55px;
+  border: 0;
+  margin: 0 0 39svh;
+}
+.space-ready main > .chapter:not(#gallery) > :not(dialog) {
+  width: var(--copy);
+}
+.space-ready .chapter .heading {
+  font-size: clamp(64px, 7vw, 108px);
+  margin-bottom: clamp(21px, 4.4vh, 45px);
+  line-height: 1;
+  gap: 22px;
+  text-shadow: 0 3px 22px #060a21aa;
+}
+.space-ready .heading span {
+  gap: 16px;
+}
+.space-ready .chapter p {
+  line-height: 1.88;
+  font-size: clamp(14px, 1vw, 17px);
+}
+.space-ready .chapter .about-copy {
+  color: white;
+  line-height: 2.04;
+}
+.space-ready .about,
+.space-ready .hobbies {
+  display: block;
+}
+.space-ready .about dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 18px;
+  padding-block: 17px;
+  margin-top: 25px;
+  border-block: var(--space-border);
+}
+.space-ready .about dl div {
+  display: block;
+  padding: 0;
+  border: 0;
+}
+.space-ready .about dt {
+  font-size: 11px;
+  color: var(--ice);
+  width: auto;
+  margin-bottom: 3px;
+}
+.space-ready .about dd {
+  font-size: 14px;
+  white-space: nowrap;
+}
+.space-ready .hobbies {
+  position: relative;
+  margin-top: 26px;
+}
+.space-ready .hobby-content .eyebrow {
+  margin: 0 0 15px;
+}
+.space-ready .hobby-content .filters {
+  gap: 8px;
+}
+.space-ready .hobby-content button {
+  padding: 0 15px;
+  min-height: 37px;
+}
+.space-ready .hobby-photo {
+  position: absolute;
+  width: clamp(90px, 9vw, 129px);
+  aspect-ratio: 1;
+  top: calc(100% - 136px);
+  border: 1px solid #d6eaff52;
+  border-radius: 14px;
+}
+.space-ready .hobby-content > div:last-child {
+  padding: 0 0 0 calc(clamp(90px, 9vw, 129px) + 18px);
+  min-height: 136px;
+  margin-top: 24px;
+}
+.space-ready .hobby-content h3 {
+  margin: 0 0 5px;
+  font-size: 19px;
+}
+.space-ready .hobby-content p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+.space-ready main > #gallery {
+  height: 207svh;
+  justify-content: flex-start;
+  padding: 0;
+}
+.gallery-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+}
+.gallery-stage > .heading {
+  position: absolute;
+  top: max(13svh, 88px);
+  left: var(--edge);
+  pointer-events: none;
+}
+.gallery-window {
+  position: absolute;
+  inset: 21% 0 19%;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.gallery-window:active {
+  cursor: grabbing;
+}
+.gallery-controls {
+  position: absolute;
+  inset: auto var(--edge) 9svh;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+.photo-change,
+.inspect span,
+.photo-change button:not(.inspect),
+.outline,
+.showreel,
+.play-icon,
+.work-link,
+.game-switch button {
+  display: flex;
+  align-items: center;
+}
+.photo-change {
+  gap: 14px;
+}
+.photo-change button:not(.inspect),
+.play-icon {
+  width: 50px;
+  height: 50px;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid #c1d9fc88;
+  transition: 0.3s;
+}
+.photo-change button:first-child svg {
+  transform: rotate(180deg);
+}
+.inspect {
+  min-width: 106px;
+}
+.inspect small {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+.inspect span {
+  font-size: 15px;
+  gap: 7px;
+  justify-content: center;
+}
+.gallery-hint {
+  font-size: 12px;
+  color: #d3e4ff;
+  letter-spacing: 0.14em;
+  text-shadow: 0 2px 8px #0b092b;
+}
+.outline {
+  gap: 25px;
+  border: 1px solid #d2ebffaa;
+  padding: 13px 23px;
+  justify-content: center;
+  border-radius: 90px;
+  transition:
+    color 0.28s,
+    background 0.28s;
+  font-size: 14px;
+  background: #07142c77;
+}
+.outline:hover,
+.photo-change button:not(.inspect):hover,
+.showreel:hover .play-icon {
+  background: white;
+  color: #0c1534;
+}
+.collection,
+.profile-modal {
+  width: min(94vw, 1250px);
+  max-height: 92svh;
+  overscroll-behavior: contain;
+}
+.collection .modal-inner,
+.profile-modal .modal-inner {
+  padding: clamp(26px, 4.6vw, 76px);
+  padding-top: 6px;
+}
+.collection .close,
+.profile-modal .close {
+  position: sticky;
+  display: flex;
+  align-items: center;
+  top: 12px;
+  margin-left: auto;
+  margin-right: -14px;
+  background: #17264a;
+  border: 1px solid #ffffff66;
+}
+.collection .heading {
+  margin-top: -12px;
+}
+.gallery-stage:has(.viewer) {
+  overflow: visible;
+}
+.space-ready .games {
+  display: none;
+}
+.game-switch {
+  margin: 27px 0 0;
+  border-top: var(--space-border);
+}
+.game-switch button {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  gap: 11px;
+  justify-content: space-between;
+  border-bottom: var(--space-border);
+  padding: clamp(10px, 1.7vh, 20px) 0;
+  transition:
+    color 0.23s,
+    padding 0.26s;
+  color: #cddbf5;
+}
+.game-switch button span {
+  font-size: clamp(15px, 1.2vw, 20px);
+}
+.game-switch button em {
+  font: italic clamp(20px, 2vw, 29px)/1.1 var(--display);
+}
+.game-switch button:hover,
+.game-switch button[aria-pressed="true"] {
+  color: white;
+  padding-left: 22px;
+}
+.game-switch button[aria-pressed="true"]:before {
+  position: absolute;
+  content: "✦";
+  font-size: 12px;
+  color: var(--ice);
+  left: 1px;
+  text-shadow: 0 0 12px #8cf;
+}
+.game-switch button[aria-pressed="true"] em {
+  color: #b8e7ff;
+  text-shadow: 0 0 26px #66bfff66;
+}
+.game-note {
+  min-height: 80px;
+  margin-top: 21px;
+  white-space: pre-line;
+}
+.game-note p {
+  animation: appear 0.5s ease;
+}
+.space-ready main > #dev {
+  align-items: flex-end;
+}
+.work-index {
+  margin-right: -2.5vw;
+}
+.showreel,
+.work-link {
+  width: 100%;
+  padding: 24px 0;
+  gap: 20px;
+  border-bottom: var(--space-border);
+  text-align: left;
+  transition: color 0.25s;
+}
+.play-icon {
+  min-width: 50px;
+}
+.showreel {
+  border-top: var(--space-border);
+  font-size: clamp(15px, 1.3vw, 20px);
+}
+.showreel small {
+  display: block;
+  letter-spacing: 0.13em;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.work-link {
+  justify-content: space-between;
+  font-size: clamp(18px, 1.5vw, 25px);
+}
+.work-link:hover {
+  color: #94ecff;
+}
+.work-index .outline {
+  margin-top: 36px;
+}
+.space-ready #career .career {
+  display: block;
+}
+.space-ready #career .career > div {
+  display: none;
+}
+.space-ready #career ol {
+  margin: 0 0 0 10px;
+}
+.space-ready #career .career li {
+  padding-bottom: 28px;
+}
+.space-ready #career .career h3 {
+  font-size: clamp(17px, 1.38vw, 22px);
+}
+.space-ready #career .detailed-profile {
+  padding: 0;
+  margin: 16px 0 0;
+}
+.space-ready .detail-profile-toggle {
+  border-block: var(--space-border);
+  font-size: 14px;
+}
+.space-ready #contact {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--nav) 5% 100px;
+  position: relative;
+  text-shadow: 0 2px 16px #020616;
+}
+.space-ready #contact:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, #030716be 0, transparent 62%);
+  z-index: -1;
+}
+.space-ready #contact > svg {
+  margin: 0;
+}
+.space-ready #contact h2 {
+  font-size: clamp(57px, 7.2vw, 136px);
+}
+.space-ready footer {
+  position: absolute;
+  bottom: 0;
+  left: var(--margin);
+  right: var(--margin);
+  margin-top: 0;
+}
+.space-ready .profile-modal,
+.space-ready .collection {
+  background: linear-gradient(146deg, #162444, #070f23 70%);
+}
+.space-ready .detail-career-list {
+  margin-bottom: 0;
+}
+.space-ready .chapter .collection p {
+  font-size: 14px;
+}
+@media (max-width: 1100px) {
+  .space-ready {
+    --edge: 6vw;
+    --copy: 46vw;
+  }
+  .space-ready .about dl {
+    gap: 9px 15px;
+  }
+  .space-ready .about dd {
+    font-size: 12px;
+  }
+  .space-ready .chapter .heading {
+    font-size: clamp(49px, 6.6vw, 76px);
+  }
+  .space-ready .hobby-content button {
+    font-size: 12px;
+    min-height: 34px;
+    padding-inline: 12px;
+  }
+  .space-ready .gallery-hint {
+    display: none;
+  }
+  .space-ready .hobby-content p {
+    font-size: 13px;
+  }
+}
+@media (max-height: 800px) and (min-width: 741px) {
+  .space-ready main > .chapter:not(#gallery) {
+    padding-block: calc(var(--nav) + 12px) 26px;
+  }
+  .space-ready .chapter .heading {
+    font-size: clamp(48px, 5.3vw, 76px);
+    margin-bottom: 17px;
+  }
+  .space-ready .chapter p {
+    font-size: 14px;
+  }
+  .space-ready .about dl {
+    padding-block: 11px;
+    margin-top: 14px;
+  }
+  .space-ready .hobbies {
+    margin-top: 18px;
+  }
+  .space-ready .hobby-content > div:last-child {
+    margin-top: 16px;
+    min-height: 110px;
+  }
+  .space-ready .hobby-photo {
+    top: calc(100% - 110px);
+    max-width: 110px;
+  }
+  .space-ready .hobby-content p {
+    font-size: 13px;
+  }
+  .game-switch {
+    margin-top: 16px;
+  }
+  .game-switch button {
+    padding: 10px 0;
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .space-ready {
+    --edge: 6vw;
+    --copy: 100%;
+  }
+  .space-ready main > .chapter:not(#gallery) {
+    padding: 50svh var(--edge) 26px;
+    justify-content: flex-start;
+    text-shadow: 0 1px 7px #020617;
+    background: linear-gradient(
+      transparent 0,
+      transparent 33svh,
+      #060b21c9 49svh,
+      #050b20ed calc(100% - 45px),
+      transparent
+    );
+    margin-bottom: 23svh;
+  }
+  .space-ready main > .chapter:not(#gallery) > :not(dialog) {
+    max-width: none;
+  }
+  .space-ready .chapter .heading {
+    font-size: clamp(49px, 13vw, 75px);
+    margin-bottom: 23px;
+    gap: 18px;
+  }
+  .space-ready .heading span {
+    font-size: 12px;
+    gap: 13px;
+  }
+  .space-ready .chapter .about-copy {
+    line-height: 1.94;
+  }
+  .space-ready .about dl {
+    margin: 18px 0;
+    padding-block: 13px;
+    justify-content: flex-start;
+    gap: 14px;
+  }
+  .space-ready .hobbies {
+    margin-top: 8px;
+  }
+  .space-ready .hobby-photo {
+    top: auto;
+    bottom: 0;
+    width: 26vw;
+    aspect-ratio: 0.75;
+    max-height: 135px;
+  }
+  .space-ready .hobby-content > div:last-child {
+    margin-top: 20px;
+    min-height: 135px;
+    padding-left: 30vw;
+  }
+  .space-ready .hobby-content h3 {
+    font-size: 16px;
+  }
+  .space-ready .hobby-content p {
+    font-size: 13px;
+  }
+  .gallery-stage > .heading {
+    top: max(13svh, 80px);
+  }
+  .gallery-controls {
+    bottom: 8svh;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 21px;
+  }
+  .gallery-controls .gallery-hint {
+    display: block;
+    position: absolute;
+    top: -37px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .gallery-window {
+    inset: 23% 0 29%;
+  }
+  .photo-change {
+    width: 100%;
+    justify-content: center;
+  }
+  .photo-change button:not(.inspect) {
+    height: 44px;
+    width: 44px;
+  }
+  .outline {
+    padding: 12px 22px;
+    font-size: 13px;
+  }
+  .work-index {
+    margin-right: 0;
+  }
+  .game-switch {
+    margin-top: 18px;
+  }
+  .game-switch button {
+    padding-block: 13px;
+  }
+  .game-switch button span {
+    font-size: 14px;
+  }
+  .game-switch button em {
+    font-size: 20px;
+  }
+  .space-ready .game-note {
+    margin-top: 13px;
+  }
+  .work-index .outline {
+    margin-top: 26px;
+  }
+  .showreel,
+  .work-link {
+    padding: 17px 0;
+  }
+  .space-ready #contact h2 {
+    font-size: 11vw;
+  }
+  .space-ready #contact p {
+    font-size: 13px;
+  }
+  .space-ready #contact small {
+    font-size: 11px;
+  }
+  .space-ready #contact {
+    padding-bottom: 85px;
+  }
+  .space-ready #contact > svg {
+    height: 42px;
+  }
+  .space-ready .full {
+    margin: 24px 0 18px;
+  }
+  .space-ready footer {
+    padding-block: 11px;
+  }
+  .collection .modal-inner,
+  .profile-modal .modal-inner {
+    padding-inline: 18px;
+  }
+  .collection .close,
+  .profile-modal .close {
+    margin-right: -6px;
+  }
+  .collection .modal-inner .heading {
+    font-size: 42px;
+  }
+}
+/* Keep copy and navigation legible as objects move in front of the camera. */
+.space-ready main > :is(.chapter, #contact) {
+  opacity: var(--visible, 1);
+}
+.space-ready main > section:has(:focus-visible, dialog[open]) {
+  opacity: 1;
+}
+.space-ready #hero .hero-stage:has(:focus-visible) {
+  visibility: visible;
+  pointer-events: auto;
+  translate: 0;
+}
+.space-ready #contact {
+  isolation: isolate;
+}
+.space-ready #contact:before {
+  background: radial-gradient(ellipse 51% 68% at 50% 49%, #02051add 0%, #080c289e 46%, transparent 85%);
+}
+.space-ready #contact small {
+  color: white;
+  text-shadow:
+    0 1px 5px #000,
+    0 1px 10px #000;
+}
+.space-ready header.solid {
+  background: linear-gradient(#030716e8, rgba(3, 7, 22, 0.62) 46%, transparent);
+}
+.space-ready .gallery-stage {
+  background: linear-gradient(#03061890, transparent 36%, transparent 64%, #080817cb 99%);
+}
+.space-ready .gallery-hint {
+  padding: 6px 13px;
+  color: white;
+  background: #09071791;
+  backdrop-filter: blur(16px);
+  border-radius: 50px;
+}
+@media (min-width: 741px) and (aspect-ratio > 4/5) {
+  .space-ready {
+    --copy: min(40vw, 595px);
+  }
+  .space-ready main > :is(#hobbies, #games, #dev, #career) {
+    background: linear-gradient(90deg, #030817cc 20%, #0308179c 45%, transparent 60%);
+    mask-image: linear-gradient(transparent, #000 7%, #000 94%, transparent);
+  }
+  .space-ready main > #dev {
+    background: linear-gradient(270deg, #030817d9 22%, #030817b8 46%, transparent 60%);
+  }
+  .space-ready .work-index {
+    margin-right: -1.1vw;
+  }
+  .space-ready .about dl {
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .space-ready .hobby-content button {
+    padding-inline: 13px;
+  }
+  .space-ready .hobby-photo {
+    top: auto;
+    bottom: 0;
+    max-height: 126px;
+  }
+  .space-ready .hobby-content > div:last-child {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 126px;
+  }
+  .space-ready .work-link,
+  .space-ready .showreel,
+  .space-ready .game-switch button,
+  .space-ready .gallery-stage h2 {
+    text-shadow: 0 1px 14px #020616;
+  }
+}
+@media (min-width: 741px) and (max-width: 1100px) and (aspect-ratio > 4/5) {
+  .space-ready {
+    --copy: 43vw;
+  }
+  .space-ready .hero-copy h1 {
+    font-size: 14.3vw;
+  }
+  .space-ready .hero-copy p {
+    font-size: 14px;
+  }
+  .space-ready .hobby-content button {
+    padding-inline: 10px;
+  }
+  .space-ready .game-switch button span {
+    font-size: 14px;
+  }
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .space-ready .gallery-stage {
+    background: linear-gradient(
+      #04091ceb 1%,
+      #04091c95 17%,
+      transparent 38%,
+      transparent 60%,
+      #04091ca1 75%,
+      #04091c 99%
+    );
+  }
+  .space-ready #contact:before {
+    background: radial-gradient(
+      ellipse 71% 48% at 50% 47%,
+      #040924ee 4%,
+      #060925a6 58%,
+      transparent 98%
+    );
+  }
+  .space-ready #contact h2 {
+    text-shadow: 0 0 10px #0d1023;
+  }
+  .space-ready .hobby-content > div:last-child {
+    min-height: 151px;
+  }
+  .space-ready .hobby-photo {
+    height: 130px;
+    bottom: auto;
+    top: calc(100% - 151px);
+  }
+  .space-ready .about dd {
+    font-size: clamp(10px, 2.87vw, 13px);
+  }
+  .space-ready .about dl {
+    gap: 9px;
+    justify-content: space-between;
+  }
+}
+.space-ready main > .chapter .entered:not(.photos) {
+  animation: none;
+}
+.space-ready main > .chapter :is(button, a, select) {
+  scroll-margin-block: calc(var(--nav) + 8px) 16px;
+}
+.space-ready main > #hobbies .hobby-content > div:last-child {
+  animation: appear 0.3s ease;
+}
+.space-ready main > .chapter:not(:has(dialog[open])):has(:focus-visible) {
+  mask-image: none;
+}
+@media (max-width: 355px) {
+  .space-ready .chapter p.about-copy {
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .space-ready .about dl {
+    gap: 8px;
+  }
+}
+.over-object main {
+  cursor: pointer;
+}
+.screening {
+  width: min(94vw, 130svh, 1200px);
+  background: #050b1f;
+}
+.screening .modal-inner {
+  padding: clamp(16px, 2.2vw, 32px);
+}
+.screening .product-showcase-video {
+  display: block;
+}
+.screening h3 {
+  margin: 0 44px 20px 0;
+  font-size: clamp(14px, 1.25vw, 18px);
+  line-height: 1.6;
+}
+.space-ready .chapter .screening p {
+  margin: 14px 0 0;
+  font-size: 12px;
+  color: #c6d5ee;
+}
+@media (prefers-reduced-motion: reduce) {
+  .space-ready .space,
+  .space-ready main *,
+  .space-ready main *:before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* Fill the area exposed when a phone's browser controls fold away. */
+.space-ready .space,
+.space-ready .gallery-stage {
+  height: 100dvh;
+}
+.space-ready #contact {
+  min-height: 100dvh;
+}
+.space-ready #hero {
+  min-height: 100svh;
+}
+@media (max-width: 740px), (max-aspect-ratio: 4/5) {
+  .space-ready .scroll {
+    display: flex;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    height: 5svh;
+    width: 44px;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    gap: 0;
+  }
+  .space-ready .scroll span {
+    border: none;
+    width: 27px;
+    height: 27px;
+    background: none;
+  }
+  .space-ready .scroll svg {
+    width: 17px;
+    height: 17px;
+  }
+}
+@media (max-width: 740px) and (max-height: 680px) {
+  .space-ready #games .heading {
+    font-size: 41px;
+    margin-bottom: 13px;
+  }
+  .game-switch {
+    margin-top: 12px;
+  }
+  .game-switch button {
+    padding-block: 9px;
+  }
+  .space-ready .game-note {
+    min-height: 56px;
+  }
+  .gallery-controls {
+    bottom: 5svh;
+    gap: 12px;
+  }
+}
+@media (max-width: 740px) and (aspect-ratio > 5/4) {
+  .space-ready {
+    --copy: 44vw;
+  }
+  .space-ready .hero-copy {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-48%);
+  }
+  .space-ready .picker {
+    top: auto;
+    bottom: 3%;
+    flex-direction: row;
+  }
+  .space-ready main > .chapter:not(#gallery) {
+    justify-content: center;
+    padding: calc(var(--nav) + 8px) var(--edge) 28px;
+    background: linear-gradient(90deg, #050a1eeb, transparent 70%);
+  }
+  .space-ready main > #dev {
+    background: linear-gradient(270deg, #050a1eeb, transparent 70%);
+  }
+  .space-ready .chapter .heading {
+    font-size: clamp(33px, 6vw, 45px);
+    gap: 10px;
+  }
+  .space-ready .chapter .heading span {
+    font-size: 10px;
+    gap: 5px;
+  }
+  .space-ready .hobby-photo {
+    width: 12vw;
+    height: 110px;
+  }
+  .space-ready .hobby-content > div:last-child {
+    padding-left: 14vw;
+  }
+  .game-switch button em {
+    font-size: 16px;
+  }
+  .gallery-controls .gallery-hint {
+    display: none;
+  }
+  .gallery-controls {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+  }
+  .gallery-controls .photo-change {
+    width: auto;
+  }
+  .gallery-window {
+    inset: 19% 0;
+  }
+  .photo-change {
+    gap: 6px;
+  }
+  .all-photos {
+    gap: 12px;
+    padding-inline: 16px;
+  }
+  .space-ready #contact h2 {
+    font-size: 8vw;
+  }
+}
+@media (max-height: 520px) and (aspect-ratio > 5/4) {
+  .space-ready {
+    --nav: 54px;
+  }
+  .space-ready .hero-copy {
+    top: 53%;
+  }
+  .space-ready .hero-copy h1 {
+    font-size: min(13vw, 21svh);
+  }
+  .space-ready .hero-copy .eyebrow {
+    display: none;
+  }
+  .space-ready .hero-copy p {
+    font-size: clamp(11px, 1.68vw, 14px);
+    line-height: 1.58;
+    margin: 12px 0;
+  }
+  .space-ready .hero-copy .identity {
+    font-size: 15px;
+  }
+  .space-ready .hero-copy .identity a {
+    font-size: 11px;
+  }
+  .space-ready .hero-copy .socials {
+    --size: 38px;
+    gap: 8px;
+  }
+  .space-ready .hero-copy .primary {
+    padding: 0 10px;
+    font-size: 11px;
+    gap: 6px;
+  }
+  .space-ready .picker {
+    bottom: 3%;
+    gap: 12px;
+    height: 38px;
+  }
+  .space-ready .picker button {
+    width: 32px;
+  }
+  .space-ready .picker .avatar-label,
+  .space-ready .scroll {
+    display: none;
+  }
+  .space-ready .gallery-controls {
+    bottom: 4.5svh;
+  }
+  .space-ready .gallery-stage > .heading {
+    top: var(--nav);
+    font-size: 35px;
+  }
+  .space-ready .all-photos {
+    padding-block: 8px;
+  }
+  .space-ready .photo-change button:not(.inspect) {
+    height: 40px;
+    width: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .space-ready #hero {
+    height: 100svh;
+  }
+  .space-ready #hero .hero-stage {
+    position: relative;
+    opacity: 1;
+    translate: 0;
+  }
+  .space-ready #hero.departed .hero-stage {
+    visibility: visible;
+    pointer-events: auto;
+  }
+  .space-ready main > .chapter,
+  .space-ready main > .chapter:not(#gallery) {
+    margin-bottom: 0;
+  }
+  .space-ready main > #gallery {
+    height: 100dvh;
+  }
+}

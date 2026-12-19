@@ -145,7 +145,12 @@ export function Modal({ label, onClose, children, className = "", onKeyDown }) {
       className={className}
       aria-label={label}
       ref={ref}
-      onCancel={onClose}
+      onCancel={(event) => {
+        // Esc in the lightbox should leave the underlying photo library open.
+        event.stopPropagation();
+        event.preventDefault();
+        onClose();
+      }}
       onKeyDown={onKeyDown}
       onClick={(e) => {
         if (e.target === ref.current) onClose();

@@ -30,6 +30,7 @@ await esbuild.build({
     },
   ],
   define: {
+    "import.meta.env.MODE": '"legacy"',
     "import.meta.env.DEV": "false",
   },
   loader: { ".js": "jsx" },

@@ -44,7 +44,7 @@ export const GAMES = [
   { code: "L4D2", name: "Left 4 Dead 2", rank: "3,000+ hrs", years: "10+", pct: 100,
     note: "ゲーム人生はここから始まった。\n対戦モード以外やりません。",
     a1: PAL.amber, a2: PAL.blush, tag: "CO-OP FPS" },
-  { code: "EFT", name: "Escape from Tarkov", rank: "Lv.60", years: "4", pct: 80,
+  { code: "EFT", name: "Escape from Tarkov", alias: "タルコフ", rank: "Kappa取得", years: "4", pct: 80,
     note: "だいたい生還、たまに全ロス。\n一緒にレイドできる人募集中。",
     a1: PAL.gold, a2: PAL.amber, tag: "EXTRACTION" },
   { code: "INC", name: "Incremental Games", rank: "廃人", years: "∞", pct: 100,

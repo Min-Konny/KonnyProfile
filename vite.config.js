@@ -180,6 +180,14 @@ export default defineConfig(({ command }) => {
     build: {
       outDir: "dist",
       emptyOutDir: true,
+      rollupOptions: {
+        output: {
+          // Keep the renderer cacheable independently of changes to the scenes.
+          manualChunks(id) {
+            if (id.includes("/node_modules/three/")) return "three";
+          },
+        },
+      },
     },
     server: {
       port: 5173,

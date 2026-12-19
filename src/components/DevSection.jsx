@@ -1,4 +1,5 @@
-import { Heading, Icon } from "./UI.jsx";
+import { useState } from "react";
+import { Heading, Icon, Modal } from "./UI.jsx";
 import { PROJECTS } from "../data/content.js";
 
 const CHAT_PRODUCTS = [
@@ -16,6 +17,22 @@ const CHAT_PRODUCTS = [
   },
 ];
 
+function Film({ description }) {
+  return (
+    <video
+      className="product-showcase-video"
+      controls
+      playsInline
+      preload="none"
+      poster="/assets/showcase/chat-products/cover.jpg"
+      aria-label="会話アーカイブと動画おみくじの紹介映像、40秒"
+      aria-describedby={description}
+    >
+      <source src="/assets/showcase/chat-products/product-showcase.mp4" type="video/mp4" />
+      このブラウザでは紹介映像を再生できません。
+    </video>
+  );
+}
 function ChatProductsShowcase() {
   return (
     <article className="product-showcase reveal" aria-labelledby="chat-products-title">
@@ -27,18 +44,7 @@ function ChatProductsShowcase() {
       <p className="product-showcase-intro">
         日々のトークと共有リンクを、もう一度楽しめる体験へ。会話アーカイブと動画おみくじ、2つのWebアプリの制作事例です。
       </p>
-      <video
-        className="product-showcase-video"
-        controls
-        playsInline
-        preload="none"
-        poster="/assets/showcase/chat-products/cover.jpg"
-        aria-label="会話アーカイブと動画おみくじの紹介映像、40秒"
-        aria-describedby="chat-products-description"
-      >
-        <source src="/assets/showcase/chat-products/product-showcase.mp4" type="video/mp4" />
-        紹介映像は、この下の2つのアプリ説明からもご確認いただけます。
-      </video>
+      <Film description="chat-products-description" />
       <div className="product-showcase-products" id="chat-products-description">
         {CHAT_PRODUCTS.map((product) => (
           <div className="product-showcase-product" key={product.name}>
@@ -59,9 +65,9 @@ function ChatProductsShowcase() {
   );
 }
 
-export function DevSection() {
+function Portfolio() {
   return (
-    <section id="dev" className="chapter">
+    <div className="portfolio">
       <Heading en="Works" ja="個人開発" />
       <ChatProductsShowcase />
       <div className="projects">
@@ -83,6 +89,50 @@ export function DevSection() {
           </a>
         ))}
       </div>
+    </div>
+  );
+}
+export function DevSection({ ready, reel, setReel }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <section id="dev" className="chapter">
+      {ready ? (
+        <div className="work-index">
+          <Heading en="Works" ja="個人開発" />
+          <button className="showreel" onClick={() => setReel(true)} aria-haspopup="dialog">
+            <span className="play-icon">
+              <Icon name="play" size={25} />
+            </span>
+            <span>
+              おれたちの放課後・虹色映像神社<small>紹介映像を見る　/　00:40</small>
+            </span>
+          </button>
+          {PROJECTS.map((p) => (
+            <a className="work-link" key={p.name} target="_blank" rel="noopener noreferrer" href={p.url}>
+              {p.name}
+              <Icon name="external" size={17} />
+            </a>
+          ))}
+          <button className="outline" onClick={() => setOpen(true)} aria-haspopup="dialog">
+            すべての作品を見る
+            <Icon name="arrow" />
+          </button>
+          {reel && (
+            <Modal className="screening" label="作品の紹介映像" onClose={() => setReel(false)}>
+              <h3>おれたちの放課後・虹色映像神社</h3>
+              <Film description="film-info" />
+              <p id="film-info">紹介映像の会話・人物・動画はすべて架空のサンプルです。</p>
+            </Modal>
+          )}
+          {open && (
+            <Modal className="collection" label="個人開発" onClose={() => setOpen(false)}>
+              <Portfolio />
+            </Modal>
+          )}
+        </div>
+      ) : (
+        <Portfolio />
+      )}
     </section>
   );
 }

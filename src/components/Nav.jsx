@@ -20,7 +20,7 @@ function Clock() {
     </div>
   );
 }
-export function Nav({ onOpenCmd, paused, toggleMotion }) {
+export function Nav({ ready, onOpenCmd, paused, toggleMotion }) {
   const progress = useRef(null);
   const [menu, setMenu] = useState(false);
   const [active, setActive] = useState("hero");
@@ -51,7 +51,7 @@ export function Nav({ onOpenCmd, paused, toggleMotion }) {
       window.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [ready]);
   const links = (
     <nav aria-label="メインメニュー">
       {NAV.map((n) => (

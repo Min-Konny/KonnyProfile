@@ -1,3 +1,4 @@
+import { Modal } from "./UI.jsx";
 import { useState } from "react";
 
 const INCOME = [
@@ -89,7 +90,7 @@ function IncomeChart() {
 export function DetailedProfile() {
   const [open, setOpen] = useState(false);
   return (
-    <section id="profile-details" className="chapter detailed-profile" aria-label="詳しいプロフィール">
+    <section id="profile-details" className="detailed-profile" aria-label="詳しいプロフィール">
       <button
         type="button"
         className="detail-profile-toggle"
@@ -102,29 +103,31 @@ export function DetailedProfile() {
       </button>
       <div id="profile-details-panel" hidden={!open}>
         {open && (
-          <div className="detail-profile-content">
-            <div className="detail-background-grid">
-              <article className="detail-background-card">
-                <span className="detail-kicker">EDUCATION</span>
-                <h3>学歴</h3>
-                <p className="detail-education">MARCH卒</p>
-                <p>経済学部</p>
-              </article>
-              <article className="detail-background-card">
-                <span className="detail-kicker">CAREER</span>
-                <h3>職歴</h3>
-                <ol className="detail-career-list">
-                  {CAREER.map(([period, workplace]) => (
-                    <li key={period}>
-                      <span>{period}</span>
-                      <strong>{workplace}</strong>
-                    </li>
-                  ))}
-                </ol>
-              </article>
+          <Modal className="profile-modal" label="詳しいプロフィール" onClose={() => setOpen(false)}>
+            <div className="detail-profile-content">
+              <div className="detail-background-grid">
+                <article className="detail-background-card">
+                  <span className="detail-kicker">EDUCATION</span>
+                  <h3>学歴</h3>
+                  <p className="detail-education">MARCH卒</p>
+                  <p>経済学部</p>
+                </article>
+                <article className="detail-background-card">
+                  <span className="detail-kicker">CAREER</span>
+                  <h3>職歴</h3>
+                  <ol className="detail-career-list">
+                    {CAREER.map(([period, workplace]) => (
+                      <li key={period}>
+                        <span>{period}</span>
+                        <strong>{workplace}</strong>
+                      </li>
+                    ))}
+                  </ol>
+                </article>
+              </div>
+              <IncomeChart />
             </div>
-            <IncomeChart />
-          </div>
+          </Modal>
         )}
       </div>
     </section>
